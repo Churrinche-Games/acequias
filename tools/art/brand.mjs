@@ -23,11 +23,12 @@ const put = (svg, x, y, k, deg = 0) => `<g transform="translate(${fmt(x)} ${fmt(
 const scaled = (body, x, y, s) => `<g transform="translate(${fmt(x)} ${fmt(y)}) scale(${fmt(s)})">${body}</g>`;
 
 const ground = (side) => `<rect x="0" y="0" width="100%" height="100%" fill="#e2cda9"/>\n${put(soil(false), 0, 0, side / 200)}`;
-const K = 2.6, X = -14, Y = 22;
+const K = 2.1, X = 256 - 100 * K, Y = 348 - 100 * K;
 // The water comes from the left; the straight piece carries it past the edge of the adaptive icon.
 const piece = (name, x) => put(channel(name), x, Y, K, -90) + put(water(name), x, Y, K, -90);
-const ditch = piece("straight", X - 200 * K) + piece("end", X);
-const vine = put(vineCell(2), -4, 8, 2.5);
+// The straight piece goes a little under the end, so no seam shows.
+const ditch = piece("straight", X - 200 * K + 2) + piece("end", X);
+const vine = put(vineCell(2), 256 - 290, 352 - 290, 2.9);
 
 write("icon", 512, ground(512) + ditch + vine);
 // 432 = 108 dp. Launchers show the middle 72 dp (288 px) at most, and never less than 66 dp.

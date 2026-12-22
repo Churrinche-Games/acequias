@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-<g transform="translate(16 16.8) scale(0.84)">
-<path d="M88,176C88,176 94.67,158 94,150C93.33,142 84.33,135.67 84,128C83.67,120.33 92,111.33 92,104C92,96.67 83.33,89 84,84C84.67,79 92.33,73.67 96,74C99.67,74.33 104.67,81 106,86C107.33,91 103,97.33 104,104C105,110.67 112,118.33 112,126C112,133.67 103.67,141.67 104,150C104.33,158.33 114,176 114,176C114,176 88,176 88,176Z" fill="none" stroke="#f1e6d6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(26 -0.6) scale(0.74)">
+<path d="M86,140C86,140 94,128.17 94,123C94,117.83 86.33,113.5 86,109C85.67,104.5 92.33,100.17 92,96C91.67,91.83 83.33,87.67 84,84C84.67,80.33 92.33,73.67 96,74C99.67,74.33 104.67,82.33 106,86C107.33,89.67 103.17,92.33 104,96C104.83,99.67 110.83,103.5 111,108C111.17,112.5 104.17,117.67 105,123C105.83,128.33 116,140 116,140C116,140 86,140 86,140Z" fill="none" stroke="#f1e6d6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M58,67L48,44" fill="none" stroke="#f1e6d6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M97,50L82,32" fill="none" stroke="#f1e6d6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M136,69L144,42" fill="none" stroke="#f1e6d6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M94,82C90,79.33 78.33,68.33 70,66C61.67,63.67 51,70.67 44,68C37,65.33 30.67,53 28,50" fill="none" stroke="#f1e6d6" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M98,78C97.67,73.33 94.67,58.67 96,50C97.33,41.33 104.33,30 106,26" fill="none" stroke="#f1e6d6" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M102,84C106.67,81.33 121.67,70 130,68C138.33,66 145,75 152,72C159,69 168.67,53.67 172,50" fill="none" stroke="#f1e6d6" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M88,176C88,176 94.67,158 94,150C93.33,142 84.33,135.67 84,128C83.67,120.33 92,111.33 92,104C92,96.67 83.33,89 84,84C84.67,79 92.33,73.67 96,74C99.67,74.33 104.67,81 106,86C107.33,91 103,97.33 104,104C105,110.67 112,118.33 112,126C112,133.67 103.67,141.67 104,150C104.33,158.33 114,176 114,176C114,176 88,176 88,176Z" fill="#4a3b2e"/>
+<path d="M86,140C86,140 94,128.17 94,123C94,117.83 86.33,113.5 86,109C85.67,104.5 92.33,100.17 92,96C91.67,91.83 83.33,87.67 84,84C84.67,80.33 92.33,73.67 96,74C99.67,74.33 104.67,82.33 106,86C107.33,89.67 103.17,92.33 104,96C104.83,99.67 110.83,103.5 111,108C111.17,112.5 104.17,117.67 105,123C105.83,128.33 116,140 116,140C116,140 86,140 86,140Z" fill="#4a3b2e"/>
 <path d="M94,82C90,79.33 78.33,68.33 70,66C61.67,63.67 51,70.67 44,68C37,65.33 30.67,53 28,50" fill="none" stroke="#4a3b2e" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M98,78C97.67,73.33 94.67,58.67 96,50C97.33,41.33 104.33,30 106,26" fill="none" stroke="#4a3b2e" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M102,84C106.67,81.33 121.67,70 130,68C138.33,66 145,75 152,72C159,69 168.67,53.67 172,50" fill="none" stroke="#4a3b2e" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M94,168C100,150 90,130 98,110" fill="none" stroke="#f1e6d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M106,160C104,140 104,130 99,96" fill="none" stroke="#f1e6d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95,134C99,122 92,112 98,100" fill="none" stroke="#f1e6d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106,130C104,118 104,108 99,94" fill="none" stroke="#f1e6d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M58,67L48,44" fill="none" stroke="#4a3b2e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M97,50L82,32" fill="none" stroke="#4a3b2e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M136,69L144,42" fill="none" stroke="#4a3b2e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>

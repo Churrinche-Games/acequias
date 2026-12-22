@@ -127,16 +127,16 @@ export function toma() {
   return dr.toSvg("0 0 200 200");
 }
 
-const TRUNK = [[88, 176, "c"], [94, 150], [84, 128], [92, 104], [84, 84], [96, 74], [106, 86], [104, 104], [112, 126], [104, 150], [114, 176, "c"]];
+const FOOT = 140;
+const TRUNK = [[86, FOOT, "c"], [94, 123], [86, 109], [92, 96], [84, 84], [96, 74], [106, 86], [104, 96], [111, 108], [105, 123], [116, FOOT, "c"]];
 const CANES = [[[94, 82], [70, 66], [44, 68], [28, 50]], [[98, 78], [96, 50], [106, 26]], [[102, 84], [130, 68], [152, 72], [172, 50]]];
 
-const VINE = 0.84;
-/** Small enough to stand in its pool. `middle`: the height that looks like the middle, between that of
- *  its outline and that of its weight; the leaves pull it up. */
-const centred = (dr, middle) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">\n<g transform="translate(${100 - 100 * VINE} ${Math.round((100 - middle * VINE) * 10) / 10}) scale(${VINE})">\n${dr.items.join("\n")}\n</g>\n</svg>\n`;
+const VINE = 0.74;
+/** The foot of the trunk goes in the middle of the cell, which is the middle of its pool. */
+const planted = (dr) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">\n<g transform="translate(${100 - 100 * VINE} ${Math.round((103 - FOOT * VINE) * 10) / 10}) scale(${VINE})">\n${dr.items.join("\n")}\n</g>\n</svg>\n`;
 
-/** A vine on its cell. stage: 0 bare, 1 in leaf, 2 with grapes. A paper rim lifts it off the channel. It stands
- *  in the middle of the pool. */
+/** A vine on its cell. stage: 0 bare, 1 in leaf, 2 with grapes. A paper rim lifts it off the channel. It grows
+ *  out of the middle of the pool. */
 export function vineCell(stage) {
   const dr = new Drawing(SIMPLE), trunk = smoothPath(TRUNK), canes = CANES.map((c) => smoothPath(c, false));
   const stroke = (d, color, w) => dr.path(d, { fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" });
@@ -146,10 +146,10 @@ export function vineCell(stage) {
   for (const c of canes) stroke(c, PAPER, 19);
   dr.path(trunk, { fill: INK.wood });
   for (const c of canes) stroke(c, INK.wood, 8.5);
-  for (const d of ["M94,168C100,150 90,130 98,110", "M106,160C104,140 104,130 99,96"]) stroke(d, PAPER, 2.2);
+  for (const d of ["M95,134C99,122 92,112 98,100", "M106,130C104,118 104,108 99,94"]) stroke(d, PAPER, 2.2);
   if (stage === 0) {
     for (const d of twigs) stroke(d, INK.wood, 5.5);
-    return centred(dr, 99);
+    return planted(dr);
   }
   const put = (cx, cy, size, turn) => {
     const k = size / 480, c = Math.cos(turn), s = Math.sin(turn);
@@ -165,15 +165,14 @@ export function vineCell(stage) {
   put(46, 70, 88, 2.7);
   put(154, 68, 88, -0.5);
   put(100, 52, 92, 0.2);
-  if (stage === 1) put(100, 98, 70, 0.9);
   if (stage === 2) {
-    for (const [x, y] of [[78, 88], [122, 88], [100, 84], [88, 104], [112, 104], [100, 122], [84, 122], [116, 122], [92, 140], [109, 140], [100, 157]]) {
+    for (const [x, y] of [[76, 72], [124, 72], [100, 68], [88, 83], [112, 83], [77, 90], [123, 90], [100, 97], [89, 103], [111, 103], [100, 115]]) {
       dr.circle(x, y, 14.5, { fill: PAPER });
       dr.circle(x, y, 12.4, { fill: INK.grape });
       dr.path(`M${x - 6.5},${y - 1}A7,7 0 0 1 ${x},${y - 6.5}`, { fill: "none", stroke: PAPER, "stroke-width": 2.6, "stroke-linecap": "round" });
     }
   }
-  return centred(dr, 92);
+  return planted(dr);
 }
 
 /** The range above the field: three ridges, snow on top, shade on the slopes away from the light. */

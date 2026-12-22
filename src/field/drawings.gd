@@ -186,7 +186,9 @@ static func condor_shadow(
 
 ## A solved field, on the trail and in the calendar; with grapes if no hints were used.
 static func solved_mark(on: CanvasItem, centre: Vector2, radius: float, grapes: bool) -> void:
-	vine(on, centre, radius * 2.2, 2 if grapes else 1)
+	# The vine's foot is in the middle of its drawing, so it fills the upper half.
+	var side := radius * 2.7
+	vine(on, centre + Vector2(0, side * 0.25), side, 2 if grapes else 1)
 
 
 static func _centred(on: CanvasItem, art: Texture2D, centre: Vector2, side: float) -> void:
