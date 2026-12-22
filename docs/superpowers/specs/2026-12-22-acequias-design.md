@@ -110,7 +110,7 @@ Final art is made with the studio's new art tool, once Juan has settled its look
 
 ## Sound
 
-Real recordings, through Fogón, the studio's sound engine ([design](https://github.com/Churrinche-Games/game-kit/blob/main/docs/superpowers/specs/2026-12-22-sound-engine-design.md)). Until it exists the game is silent, but every sound already has its name and its moment in the code.
+Real recordings, through Payada, the studio's sound engine ([design](https://github.com/Churrinche-Games/game-kit/blob/main/docs/superpowers/specs/2026-12-22-sound-engine-design.md)). Until it exists the game is silent, but every sound already has its name and its moment in the code.
 
 - **Effects:** wood on wood per turn, water that grows with the share of wet channels, leaves as the vines green.
 - **Music:** a calm cueca or tonada, guitar first *(my call)*, original.
