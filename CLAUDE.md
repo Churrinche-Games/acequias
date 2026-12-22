@@ -64,7 +64,7 @@ docs/superpowers/      specs/ and plans/
 - **TDD is the rule:** write a failing test first, watch it fail, then write the minimal code to pass.
 - Feature folders in `src/`; tests in `tests/` mirroring them. Pure logic in plain `RefCounted` scripts, out of nodes and scenes.
 - Static typing in GDScript everywhere.
-- Sound is made with Payada from real recordings (`game-sound` skill). Pages emit `sounded(name)`; `App.EFFECT_FILES` lists every effect and its files. **Waiting for Juan's approval by ear.** Change the recipes in `sound/` and rebuild, never the outputs: `tests/tools/test_sound.sh` fails when they disagree.
+- Sound is made with Payada from real recordings (`game-sound` skill). Pages emit `sounded(name)`; `App.EFFECT_FILES` lists every effect and its files. Juan listened to it on 2026-12-22: "fine for now". Change the recipes in `sound/` and rebuild, never the outputs: `tests/tools/test_sound.sh` fails when they disagree.
 - The rest of the screens come from Teros (`~/src/teros`), copied and adapted; a fix there may be needed here too.
 - Art is made with the kit's art engine: subjects traced from CC0 or public domain photos, then engraved (reference `~/src/game-kit/tools/art/traced-study.html`). Before making or changing a drawing, read `~/src/game-kit/.claude/skills/game-art/SKILL.md`.
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.
