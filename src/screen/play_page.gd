@@ -13,13 +13,17 @@ signal restart_pressed
 const COUNT_H := 42.0
 const TEXT_H := 156.0
 ## The mountains above the field.
-const PEAKS_H := 110.0
+const PEAKS_H := 130.0
+## More sky for the condor where there is height to spare.
+const SKY_H := 70.0
 ## Everything but the board, gaps included.
 const CHROME := HEADER_H + COUNT_H + TEXT_H + PEAKS_H + BUTTON_H + GAP * 6
 
 var _state: PlayState
 var _lesson: String
 var _view: FieldView
+var _peaks: Control
+var _condor: CondorView
 var _count: Label
 var _text: Label
 var _undo: Button
@@ -56,6 +60,17 @@ func setup(state: PlayState, title: String, lesson: String) -> void:
 	)
 	land.add_child(peaks)
 	land.add_child(_view)
+	_peaks = peaks
+	_condor = CondorView.new()
+	# A child of the mountains, drawn over the field too: it isn't cut at their edge.
+	_condor.z_index = 1
+	peaks.add_child(_condor)
+	for part: Control in [peaks, _view]:
+		part.resized.connect(
+			func() -> void:
+				_condor.size = peaks.size + Vector2(0, _view.size.y)
+				_condor.sky = Rect2(Vector2.ZERO, peaks.size)
+		)
 	# A plain Control keeps the text's height from pushing the page: before its first layout, a
 	# wrapping label asks for a line per word.
 	var text_box := Control.new()
@@ -81,6 +96,7 @@ func setup(state: PlayState, title: String, lesson: String) -> void:
 func fit(room: Vector2) -> void:
 	var side := maxf(0.0, minf(room.x, room.y - CHROME))
 	_view.custom_minimum_size = Vector2(side, side)
+	_peaks.custom_minimum_size.y = PEAKS_H + clampf(room.y - CHROME - side, 0.0, SKY_H)
 
 
 func state() -> PlayState:
@@ -116,6 +132,7 @@ func undo() -> void:
 ## Greens the vines of a solved field; `at_once` skips the show.
 func celebrate(at_once: bool) -> void:
 	_view.green()
+	_condor.sweep()
 	if at_once:
 		_view.finish_greening()
 

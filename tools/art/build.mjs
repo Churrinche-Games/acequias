@@ -18,6 +18,7 @@ const only = process.argv[2]; // "field" skips the slow traced subjects
 if (only !== "field") {
   write("condor", drawn(perched, "#3a3f4a", FULL));
   write("condor-flying", drawn(flying, "#3a3f4a", SIMPLE, "10 60 200 120"));
+  write("condor-shadow", drawn((dr, ink) => flying(dr, ink, true), "#3f3128", SIMPLE, "10 60 200 120"));
   write("leaf", drawn(leaf, "#4f6b2f", FULL));
   write("bunch", drawn(bunch, "#5b3566", FULL));
 }

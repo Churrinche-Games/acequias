@@ -89,6 +89,8 @@ func _act(app: App, scene: StringName) -> void:
 			_solve(app)
 			app.play_page().field_view().set_process(false)
 			app.play_page().field_view().advance(0.9)
+			app.play_page()._condor.set_process(false)
+			app.play_page()._condor.advance(0.75)
 		&"settings":
 			app.show_settings()
 		&"play", &"hint":

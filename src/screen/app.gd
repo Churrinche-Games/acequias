@@ -309,6 +309,8 @@ func _add_grapes(win: KitSheet, grapes: bool) -> void:
 func _open_sheet() -> KitSheet:
 	_close_sheet()
 	_sheet = KitSheet.new()
+	# Over the condor.
+	_sheet.z_index = 2
 	var opened := _sheet
 	_sheet.closed.connect(
 		func() -> void:

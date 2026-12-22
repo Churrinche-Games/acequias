@@ -105,10 +105,15 @@ export function perched(dr, ink) {
   t.eye(409, 49, 1.8, 2.8);
 }
 
-export function flying(dr, ink) {
+/** solid: just the shape, for its shadow. In the simple level the head and collar are 40% bigger. */
+export function flying(dr, ink, solid = false) {
   const S = FLYING, t = tracer(dr, ink, frame({ scale: 0.425, x: -18, y: -140 }));
+  if (solid) return dr.path(t.path(S.body), { fill: ink });
   const along = t.lines(200, 900, 600, 1050, -PI / 2 - 0.5, -PI / 2 + 0.6, 2.2);
-  t.part(S.body, (x, y) => 0.95 - 0.35 * spot(x, y, 330, 128, 60, 7) - 0.3 * spot(x, y, 150, 208, 60, 6), along, { outline: 1.6 });
-  t.part(S.collar, null, along, { outline: 0.8 });
-  t.part(S.head, () => 0.6, along, { outline: 1.2 });
+  const grow = (points) => (dr.L.simple ? points.map(([x, y]) => [232 + (x - 232) * 1.4, 186 + (y - 186) * 1.4]) : points);
+  const rim = dr.L.simple ? 5 : 0; // paper around it, so that it stands out over the mountains
+  if (rim) dr.path(t.path(S.body), { fill: "#f1e6d6", stroke: "#f1e6d6", "stroke-width": rim, "stroke-linejoin": "round" });
+  t.part(S.body, (x, y) => 0.95 - 0.35 * spot(x, y, 330, 128, 60, 7) - 0.3 * spot(x, y, 150, 208, 60, 6), along, { outline: 1.2 });
+  t.part(grow(S.collar), null, along, { outline: 0.5 });
+  t.part(grow(S.head), () => 0.9, along, { outline: 0.7 });
 }

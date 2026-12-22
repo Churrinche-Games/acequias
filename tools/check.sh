@@ -4,6 +4,12 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
+# The lint runs beside the tests.
+lint="$(mktemp)"
+trap 'rm -f "$lint"' EXIT
+{ gdlint src tests && gdformat --check src tests; } > "$lint" 2>&1 &
+lint_job=$!
+
 echo "== import and GUT"
 tools/gut.sh
 
@@ -15,6 +21,8 @@ for t in tests/tools/test_*.sh; do
 done
 
 echo "== lint"
-gdlint src tests
-gdformat --check src tests
+status=0
+wait "$lint_job" || status=$?
+cat "$lint"
+[ "$status" -eq 0 ]
 echo "== all checks passed"

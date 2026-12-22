@@ -104,9 +104,10 @@ Portrait 720×1280, same frame as Teros.
 
 Final art is made with the studio's new art tool, once Juan has settled its look (portfolio design, batch section). Until then the game uses plain shapes, behind one script that says which drawing goes where.
 
-- The companion is the **Andean condor** (Juan, 2026-12-22, instead of the pichiciego, which he had never seen): perched on the home and win screens, in flight over the mountains while you play. Traced from CC0 photos; the sources are in `tools/art/condor.mjs`.
+- The companion is the **Andean condor** (Juan, 2026-12-22, instead of the pichiciego, which he had never seen): perched on the home screen; while you play it glides across the mountains now and then, and when the field is solved it sweeps over it, close, with its shadow (Juan: a still bird in the background is irrelevant). Traced from CC0 photos; the sources are in `tools/art/condor.mjs`.
 - Dry channels are cracked bare earth; wet ones have flowing lines and a dark edge, so the difference survives greyscale. Vines have two states with different silhouettes: bare, and leafy with grapes.
-- **Art sheet for Juan:** a 5×5 half solved, a 9×9 solved, both at phone size and in greyscale, plus the condor.
+- The stream comes out of the snow of the nearest peak and widens down its slope to the toma, no wider than the inlet.
+- **Art sheet for Juan** (approved 2026-12-22): a 5×5 half solved, a 9×9 solved, both at phone size and in greyscale, plus the condor.
 
 ## Sound
 

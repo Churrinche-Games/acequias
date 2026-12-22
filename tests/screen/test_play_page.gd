@@ -120,3 +120,28 @@ func test_nothing_is_marked_while_vines_are_dry() -> void:
 	var app := _app()
 	assert_eq(app.play_page().field_view().marked.size(), 0)
 	assert_eq(_texts(app).find("still dry"), -1)
+
+
+func test_the_condor_sweeps_over_a_solved_field() -> void:
+	var app := _app()
+	app.instant_win = false
+	var condor: CondorView = app.page().find_children("*", "CondorView", true, false)[0]
+	assert_false(condor.is_sweeping())
+	_solve(app)
+	assert_true(condor.is_sweeping())
+
+
+func test_sheets_cover_the_condor() -> void:
+	var app := _app()
+	var condor: CondorView = app.page().find_children("*", "CondorView", true, false)[0]
+	app.show_settings()
+	assert_gt(app.sheet().z_index, condor.z_index)
+
+
+func test_the_condor_has_the_whole_sky() -> void:
+	var app := _app()
+	await wait_process_frames(3)
+	var condor: CondorView = app.page().find_children("*", "CondorView", true, false)[0]
+	assert_almost_eq(condor.sky.size.x, app.play_page().field_view().size.x, 1.0)
+	assert_gt(condor.sky.size.y, 100.0)
+	assert_gt(condor.size.y, condor.sky.size.y + 500.0, "and the field, for the sweep")

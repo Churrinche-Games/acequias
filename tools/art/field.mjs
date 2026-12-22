@@ -99,8 +99,8 @@ export function rock() {
 /** The water comes in from above, through a ring of stones. */
 export function toma() {
   const dr = new Drawing(FULL);
-  dr.path("M100,-6L100,100", { stroke: INK.water, "stroke-width": 44, fill: "none" });
-  dr.path("M100,-6L100,100", { stroke: TONE.water, "stroke-width": 36, fill: "none" });
+  dr.path("M100,-6L100,100", { stroke: INK.water, "stroke-width": 28, fill: "none" });
+  dr.path("M100,-6L100,100", { stroke: TONE.water, "stroke-width": 20, fill: "none" });
   dr.circle(100, 100, 60, { fill: INK.water });
   dr.circle(100, 100, 55, { fill: PAPER });
   for (let i = 0; i < 12; i++) {

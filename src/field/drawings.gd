@@ -17,6 +17,12 @@ const TOMA: Texture2D = preload("res://src/art/toma.svg")
 const ANDES: Texture2D = preload("res://src/art/mountains.svg")
 const CONDOR: Texture2D = preload("res://src/art/condor.svg")
 const CONDOR_FLYING: Texture2D = preload("res://src/art/condor-flying.svg")
+const CONDOR_SHADOW: Texture2D = preload("res://src/art/condor-shadow.svg")
+## The mountains' drawing is 680 wide and this tall; the snow of each peak ends here (field.mjs).
+const ANDES_H := 130.0
+const SPRINGS: Array[Vector2] = [
+	Vector2(120, 78), Vector2(279, 56), Vector2(422, 80), Vector2(563, 70)
+]
 const VINES: Array[Texture2D] = [
 	preload("res://src/art/vine-0.svg"),
 	preload("res://src/art/vine-1.svg"),
@@ -69,25 +75,45 @@ static func pin(on: CanvasItem, corner: Vector2, s: float) -> void:
 	on.draw_circle(at, s * 0.03, PAPER, true, -1, true)
 
 
-## The Andes, with a condor over them and the stream that comes down to the toma at `x`.
+## The Andes, and the stream that comes out of the snow of the nearest peak and runs down its slope to
+## the toma at `x`.
 static func mountains(on: CanvasItem, size: Vector2, x: float, cell: float) -> void:
-	var tall := size.x * 130.0 / 680.0
-	on.draw_texture_rect(ANDES, Rect2(0, size.y - tall, size.x, tall), false)
-	# The stream winds down and widens.
+	var scale := size.x / 680.0
+	var top := size.y - ANDES_H * scale
+	on.draw_texture_rect(ANDES, Rect2(0, top, size.x, ANDES_H * scale), false)
+	var spring := SPRINGS[0]
+	for other in SPRINGS:
+		if absf(other.x * scale - x) < absf(spring.x * scale - x):
+			spring = other
+	var from := Vector2(0, top) + spring * scale
 	var bank := PackedVector2Array()
 	var water := PackedVector2Array()
 	for side: int in [-1, 1]:
-		for i in 25:
-			var down := (i if side < 0 else 24 - i) / 24.0
-			var mid := x + sin(down * 9.0) * 9.0 * (1.0 - down)
-			var half := lerpf(2.0, cell * 0.09, down)
-			var y := size.y - tall * 0.5 * (1.0 - down) + (2.0 if down == 1.0 else 0.0)
-			bank.append(Vector2(mid + side * (half + 2.5), y))
+		for i in 31:
+			var down := (i if side < 0 else 30 - i) / 30.0
+			var mid := (
+				lerpf(from.x, x, smoothstep(0.0, 1.0, down)) + sin(down * 13.0) * 4.0 * (1.0 - down)
+			)
+			var y := lerpf(from.y, size.y + 2.0, down)
+			var half := lerpf(0.8, cell * 0.05, down * down)
+			bank.append(Vector2(mid + side * (half + lerpf(1.0, cell * 0.02, down)), y))
 			water.append(Vector2(mid + side * half, y))
 	on.draw_colored_polygon(bank, WATER)
 	on.draw_colored_polygon(water, STREAM)
-	# In the open sky, beside the count.
-	on.draw_texture_rect(CONDOR_FLYING, Rect2(size.x - 172, -62, 140, 84), false)
+
+
+static func condor(on: CanvasItem, at: Vector2, size: Vector2, lean: float, flip: bool) -> void:
+	on.draw_set_transform(at, -lean if flip else lean, Vector2(-1 if flip else 1, 1))
+	on.draw_texture_rect(CONDOR_FLYING, Rect2(-size / 2.0, size), false)
+	on.draw_set_transform(Vector2.ZERO)
+
+
+static func condor_shadow(
+	on: CanvasItem, at: Vector2, size: Vector2, lean: float, flip: bool
+) -> void:
+	on.draw_set_transform(at, -lean if flip else lean, Vector2(-1 if flip else 1, 1))
+	on.draw_texture_rect(CONDOR_SHADOW, Rect2(-size / 2.0, size), false, Color(1, 1, 1, 0.28))
+	on.draw_set_transform(Vector2.ZERO)
 
 
 ## A solved field, on the trail and in the calendar; with grapes if no hints were used.
