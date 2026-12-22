@@ -64,7 +64,7 @@ docs/superpowers/      specs/ and plans/
   WAV of that name in `src/sound/` starts to sound once it is registered with `KitSound`. The sound will come
   from Payada (`~/src/payada-sound-engine`).
 - The rest of the screens come from Teros (`~/src/teros`), copied and adapted; a fix there may be needed here too.
-- Art follows the kit's engraving style (design doc, Art direction; reference `~/src/game-kit/tools/art/engraving-study.html`).
+- Art is made with the kit's art engine: subjects traced from CC0 or public domain photos, then engraved (reference `~/src/game-kit/tools/art/traced-study.html`). Before making or changing a drawing, read `~/src/game-kit/.claude/skills/game-art/SKILL.md`.
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.
 - Keystores and passwords never enter the repo.
 - Never add co-author or AI attribution to commits or PRs.

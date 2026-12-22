@@ -102,7 +102,7 @@ Portrait 720×1280, same frame as Teros.
 
 ## Art
 
-Final art is made with the studio's new art tool, once Juan has settled its look (portfolio design, batch section). Until then the game uses plain shapes, behind one script that says which drawing goes where.
+Made with the kit's art engine (the `game-art` skill): subjects traced from CC0 or public domain photos, then engraved.
 
 - The companion is the **Andean condor** (Juan, 2026-12-22, instead of the pichiciego, which he had never seen): perched on the home screen; while you play it glides across the mountains now and then, and when the field is solved it sweeps over it, close, with its shadow (Juan: a still bird in the background is irrelevant). Traced from CC0 photos; the sources are in `tools/art/condor.mjs`.
 - Dry channels are cracked bare earth; wet ones have flowing lines and a dark edge, so the difference survives greyscale. Vines have two states with different silhouettes: bare, and leafy with grapes.
