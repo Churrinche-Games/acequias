@@ -53,10 +53,12 @@ func _add_today(store: GameStore, today: int, today_size: int) -> void:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	top.add_child(words)
-	var vine := Control.new()
-	vine.custom_minimum_size = Vector2(160, 156)
-	vine.draw.connect(func() -> void: Drawings.vine(vine, Vector2(80, 82), 190.0, 2))
-	top.add_child(vine)
+	var condor := Control.new()
+	condor.custom_minimum_size = Vector2(160, 156)
+	condor.draw.connect(
+		func() -> void: condor.draw_texture_rect(Drawings.CONDOR, Rect2(0, 0, 160, 157), false)
+	)
+	top.add_child(condor)
 	words.add_child(_new_label(tr("TODAY_TITLE"), 36))
 	var size_text := "%d×%d" % [today_size, today_size]
 	words.add_child(_new_label("%s  ·  %s" % [Dates.long(self, today), size_text], 26))

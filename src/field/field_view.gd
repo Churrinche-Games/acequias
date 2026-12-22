@@ -53,6 +53,7 @@ var _greening := false
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	set_process(false)
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 func setup(f: Field) -> void:

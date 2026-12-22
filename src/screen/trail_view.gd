@@ -45,7 +45,7 @@ func _draw() -> void:
 		var wet := i < next
 		draw_line(spot(i), spot(i + 1), LINE if wet else Color(LINE, 0.25), 18.0 if wet else 8.0)
 		if wet:
-			draw_line(spot(i), spot(i + 1), Drawings.WATER, 11.0)
+			draw_line(spot(i), spot(i + 1), Drawings.STREAM, 11.0)
 	for i in _count:
 		var at := spot(i)
 		draw_circle(at, RADIUS + 6.0, PAPER)

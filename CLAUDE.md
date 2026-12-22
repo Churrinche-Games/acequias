@@ -37,7 +37,10 @@ src/engine/            pure logic: field.gd (pieces as bits, water), logic.gd (s
 src/boards/            boards.json (generated, committed; published boards never change) and board_library.gd
 src/play/              play_state.gd (turns, pins, undo, hints), hint.gd, game_store.gd (saves)
 src/field/             field_view.gd (draws a field, taps and long presses), drawings.gd (EVERY drawing of the
-                       game: plain stand-ins until the final art)
+                       game goes through here)
+src/art/               the drawings as SVG (generated: node tools/art/build.mjs, "field" skips the slow ones)
+tools/art/             condor.mjs, vine.mjs (traced from CC0 photos), field.mjs (channels, soil, mountains, by eye),
+                       build.mjs, subjects_sheet.mjs (review sheet), render.sh (SVG to PNG)
 src/screen/            app.gd (the only one that writes the store: pages, sheets, Back) and its pages
 src/i18n/strings.csv   the game's text, es and en; KIT_* strings come from the kit
 src/brand/             the mute button's speakers
@@ -56,7 +59,7 @@ docs/superpowers/      specs/ and plans/
 - **TDD is the rule:** write a failing test first, watch it fail, then write the minimal code to pass.
 - Feature folders in `src/`; tests in `tests/` mirroring them. Pure logic in plain `RefCounted` scripts, out of nodes and scenes.
 - Static typing in GDScript everywhere.
-- **Playable stage:** no final art and no sound yet. Pages emit `sounded(name)` and `App.effects()` lists the names; a
+- **Playable stage:** no sound yet; the art waits for Juan on the `art` branch. Pages emit `sounded(name)` and `App.effects()` lists the names; a
   WAV of that name in `src/sound/` starts to sound once it is registered with `KitSound`. Final art and sound come from
   the studio's new tools (portfolio design, batch section).
 - The rest of the screens come from Teros (`~/src/teros`), copied and adapted; a fix there may be needed here too.

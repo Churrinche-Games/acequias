@@ -9,7 +9,7 @@ extends SceneTree
 const BASE := Vector2(720, 1280)
 ## In the order they go in the stores.
 const SCENES: Array[StringName] = [&"play", &"green", &"trail", &"calendar"]
-const EXTRA: Array[StringName] = [&"lesson", &"hint", &"big", &"almost", &"win", &"settings"]
+const EXTRA: Array[StringName] = [&"lesson", &"hint", &"big", &"half", &"big_solved", &"almost", &"win", &"settings"]
 ## Phone 9:16 (also Play's tablet slots), a tall phone at Play's 2:1 limit, a 4:3 tablet in
 ## portrait (the game is portrait-locked), and a 16:9 desktop window.
 const SIZES: Array[Vector2i] = [
@@ -25,6 +25,9 @@ func _initialize() -> void:
 	var sizes: Array[Vector2i] = []
 	var scenes := SCENES.duplicate()
 	for a in args.slice(2):
+		if a.begins_with("--only="):
+			scenes.assign(a.trim_prefix("--only=").split(","))
+			continue
 		if a == "--all":
 			scenes.append_array(EXTRA)
 			continue
@@ -50,7 +53,7 @@ func _shot(px: Vector2i, language: String, scene: StringName) -> Image:
 	store.set_setting("language", language)
 	store.first_day(TODAY - 40)
 	if scene != &"lesson":
-		for i in 85 if scene == &"big" else 63:
+		for i in 85 if scene.begins_with("big") else 63:
 			store.solve_trail(i, i % 3 != 1)
 		for day in range(TODAY - 30, TODAY):
 			if day % 6 != 0:
@@ -97,6 +100,15 @@ func _act(app: App, scene: StringName) -> void:
 				app.play_page().press_hint()
 		&"big":
 			app.open_trail(85)
+		&"half":
+			app.open_trail(8)
+			_water_up_to(app, 0.6)
+		&"big_solved":
+			app.instant_win = false
+			app.open_trail(85)
+			_solve(app)
+			app.play_page().field_view().set_process(false)
+			app.play_page().field_view().advance(2.0)
 		&"almost":
 			# Every vine wet and six channels dry, on 2026-12-22.
 			var masks := [9, 6, 6, 10, 12, 4, 5, 6, 9, 2, 13, 5, 10, 3, 12, 4, 3, 13]
@@ -109,6 +121,16 @@ func _act(app: App, scene: StringName) -> void:
 		&"win":
 			app.open_day(TODAY)
 			_solve(app)
+
+
+## Sets the pieces nearest the toma until this share of them is wet.
+func _water_up_to(app: App, share: float) -> void:
+	var s := app.play_page().state()
+	for cell in s.field.flow(s.field.solution):
+		if s.wet().count(1) >= s.field.pieces() * share:
+			return
+		while s.masks[cell] != s.field.solution[cell]:
+			app.play_page().tap(cell)
 
 
 func _solve(app: App) -> void:
