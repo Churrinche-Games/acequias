@@ -7,7 +7,7 @@ A small, free, open-source, Argentine-themed game by Churrinche Games, made with
 ## Repo
 
 - Local git only, no remote. Pushing anywhere happens only when Juan says so. The future home is `github.com/churrinche-games/acequias` (public).
-- Created from Churrinche kit `v0.8.1`. The kit is vendored: `addons/churrinche_kit`, `addons/gut` and the skills listed in `.claude/skills/.kit-skills` are **never edited here**. Fix things in `~/src/game-kit`, tag a kit release, then run `~/src/game-kit/tools/sync-kit.sh <tag> .` here and commit.
+- Created from Churrinche kit `v0.8.1` (now on `v0.10.0`). The kit is vendored: `addons/churrinche_kit`, `addons/gut` and the skills listed in `.claude/skills/.kit-skills` are **never edited here**. Fix things in `~/src/game-kit`, tag a kit release, then run `~/src/game-kit/tools/sync-kit.sh <tag> .` here and commit.
 - Android package: `com.churrinche.acequias`. It is permanent once the game is on Google Play.
 
 ## Environment
@@ -23,6 +23,8 @@ tools/gut.sh tests/engine   # only some GUT tests (files or folders), four files
 $GODOT --headless --path . -s tools/boards/build_boards.gd   # rebuild the shipped boards (12 s, the same on every run)
 $GODOT --headless --path . -s tools/boards/measure.gd   # how hard random fields are: the basis of the grade limits
 $GODOT --path . -s tools/shots/screenshots.gd -- <out>/es-419 es [WxH] --all   # every screen as PNG (opens a window)
+~/src/payada-sound-engine/bin/payada.mjs listen   # hear, balance and approve the sounds (Node 26)
+~/src/payada-sound-engine/bin/payada.mjs build    # rebuild the sounds into src/sound
 tools/export.sh web|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
 ```
 
@@ -42,6 +44,8 @@ src/field/             field_view.gd (draws a field, taps and long presses), dra
 src/art/               the drawings as SVG (generated: node tools/art/build.mjs, "field" skips the slow ones)
 tools/art/             condor.mjs, vine.mjs (traced from CC0 photos), field.mjs (channels, soil, mountains, by eye),
                        build.mjs, subjects_sheet.mjs (review sheet), render.sh (SVG to PNG)
+sound/                 the sound recipes, volumes and credits, for Payada Sound Engine (`~/src/payada-sound-engine`)
+src/sound/             effects (WAV) and music (OGG), generated from sound/
 src/screen/            app.gd (the only one that writes the store: pages, sheets, Back) and its pages
 src/i18n/strings.csv   the game's text, es and en; KIT_* strings come from the kit
 src/brand/             the mute button's speakers
@@ -60,9 +64,7 @@ docs/superpowers/      specs/ and plans/
 - **TDD is the rule:** write a failing test first, watch it fail, then write the minimal code to pass.
 - Feature folders in `src/`; tests in `tests/` mirroring them. Pure logic in plain `RefCounted` scripts, out of nodes and scenes.
 - Static typing in GDScript everywhere.
-- **No sound yet:** the art is in; no sound yet. Pages emit `sounded(name)` and `App.effects()` lists the names; a
-  WAV of that name in `src/sound/` starts to sound once it is registered with `KitSound`. The sound will come
-  from Payada (`~/src/payada-sound-engine`).
+- Sound is made with Payada from real recordings (`game-sound` skill). Pages emit `sounded(name)`; `App.EFFECT_FILES` lists every effect and its files. **Waiting for Juan's approval by ear.** Change the recipes in `sound/` and rebuild, never the outputs: `tests/tools/test_sound.sh` fails when they disagree.
 - The rest of the screens come from Teros (`~/src/teros`), copied and adapted; a fix there may be needed here too.
 - Art is made with the kit's art engine: subjects traced from CC0 or public domain photos, then engraved (reference `~/src/game-kit/tools/art/traced-study.html`). Before making or changing a drawing, read `~/src/game-kit/.claude/skills/game-art/SKILL.md`.
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.

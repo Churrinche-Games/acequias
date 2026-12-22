@@ -111,11 +111,10 @@ Made with the kit's art engine (the `game-art` skill): subjects traced from CC0 
 
 ## Sound
 
-Real recordings, through Payada, the studio's sound engine ([design](https://github.com/Churrinche-Games/game-kit/blob/main/docs/superpowers/specs/2026-12-22-sound-engine-design.md)). Until it exists the game is silent, but every sound already has its name and its moment in the code.
+Real recordings, through Payada, the studio's sound engine. The recipes are in `sound/`.
 
 - **Effects:** wood on wood per turn, water that grows with the share of wet channels, leaves as the vines green.
-- **Music:** a calm cueca or tonada, guitar first *(my call)*, original.
-- **Recordings to find or make:** running water in a ditch (Juan can record one), a wooden knock, leaves.
+- **Music:** a calm cueca or tonada, guitar first *(my call)*, original: "tonada", in D major, two guitars in thirds, then accordion, then a guitar on its bass strings.
 
 ## Text and facts
 

@@ -10,6 +10,9 @@ signal celebrated
 signal sounded(effect: StringName)
 signal restart_pressed
 
+## How many steps the water and the vines' notes have.
+const WATERS := 5
+const VINE_NOTES := 10
 const COUNT_H := 42.0
 const TEXT_H := 156.0
 ## The mountains above the field.
@@ -28,6 +31,8 @@ var _count: Label
 var _text: Label
 var _undo: Button
 var _hint: Button
+## Channels with water after the last move.
+var _wet := 0
 
 
 func setup(state: PlayState, title: String, lesson: String) -> void:
@@ -43,7 +48,7 @@ func setup(state: PlayState, title: String, lesson: String) -> void:
 	_view.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_view.tapped.connect(tap)
 	_view.held.connect(pin)
-	_view.vine_greened.connect(func(_i: int) -> void: sounded.emit(&"vine"))
+	_view.vine_greened.connect(_sound_vine)
 	_view.greened.connect(celebrated.emit)
 	# The mountains stand right on the field.
 	var land := VBoxContainer.new()
@@ -112,6 +117,7 @@ func tap(cell: int) -> void:
 		return
 	if _state.turn(cell):
 		sounded.emit(&"turn")
+		_sound_water()
 		_moved()
 	else:
 		sounded.emit(&"stuck")
@@ -150,6 +156,7 @@ func press_hint() -> void:
 	if _view.hint:
 		_state.apply(_view.hint)
 		sounded.emit(&"turn" if _view.hint.kind == &"turn" else &"pin")
+		_sound_water()
 		_moved()
 		return
 	_view.hint = _state.hint()
@@ -206,6 +213,30 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		key(event.keycode)
 
 
+## The fuller the field, the fuller the sound.
+static func water_sound(wet: int, pieces: int) -> StringName:
+	return StringName("water_%d" % clampi(ceili(float(wet) * WATERS / pieces), 1, WATERS))
+
+
+## The notes climb to the top one with any number of vines; when there are more vines than notes,
+## some have none (&"").
+static func vine_sound(index: int, count: int) -> StringName:
+	var note := (index + 1) * VINE_NOTES / count
+	return StringName("vine_%d" % note) if note > index * VINE_NOTES / count else &""
+
+
+func _sound_water() -> void:
+	var now := _state.wet().count(1)
+	if now > _wet:
+		sounded.emit(water_sound(now, _state.field.pieces()))
+
+
+func _sound_vine(index: int) -> void:
+	var note := vine_sound(index, _state.field.vines().size())
+	if note:
+		sounded.emit(note)
+
+
 func _moved() -> void:
 	_view.hint = null
 	_refresh()
@@ -219,7 +250,8 @@ func _moved() -> void:
 func _refresh() -> void:
 	_view.show_state(_state.masks, _state.pinned)
 	_view.marked = _state.left_dry()
-	_count.text = tr("CHANNELS_COUNT") % [_state.wet().count(1), _state.field.pieces()]
+	_wet = _state.wet().count(1)
+	_count.text = tr("CHANNELS_COUNT") % [_wet, _state.field.pieces()]
 	_undo.disabled = not _state.can_undo()
 	_hint.text = tr("HINT_APPLY" if _view.hint else "HINT")
 	var key := _lesson

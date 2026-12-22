@@ -14,6 +14,31 @@ const MAX_COLUMN := 720.0
 const PAD := 20.0
 const MARGIN := 12.0
 const LESSONS := 3
+## Every effect's recordings (made from sound/ by Payada): with several, each play picks one. Water
+## and vines climb in order, so each of theirs is an effect of its own.
+const EFFECT_FILES := {
+	&"turn": ["turn_1", "turn_2", "turn_3", "turn_4", "turn_5", "turn_6"],
+	&"stuck": ["stuck_1", "stuck_2"],
+	&"pin": ["pin_1", "pin_2"],
+	&"undo": ["undo"],
+	&"hint": ["hint"],
+	&"water_1": ["water_1"],
+	&"water_2": ["water_2"],
+	&"water_3": ["water_3"],
+	&"water_4": ["water_4"],
+	&"water_5": ["water_5"],
+	&"vine_1": ["vine_1"],
+	&"vine_2": ["vine_2"],
+	&"vine_3": ["vine_3"],
+	&"vine_4": ["vine_4"],
+	&"vine_5": ["vine_5"],
+	&"vine_6": ["vine_6"],
+	&"vine_7": ["vine_7"],
+	&"vine_8": ["vine_8"],
+	&"vine_9": ["vine_9"],
+	&"vine_10": ["vine_10"],
+	&"win": ["win"],
+}
 
 ## Tests replace these before the app enters the tree.
 var store_path := "user://acequias.json"
@@ -50,6 +75,12 @@ func _ready() -> void:
 	_store.first_day(today())
 	sound = KitSound.new()
 	add_child(sound)
+	for effect: StringName in EFFECT_FILES:
+		var takes: Array[AudioStream] = []
+		for file: String in EFFECT_FILES[effect]:
+			takes.append(load("res://src/sound/%s.wav" % file))
+		sound.add_takes(effect, takes)
+	sound.set_music(load("res://src/sound/tonada.ogg"))
 	_apply_sound()
 	if _store.next_board() == 0:
 		open_trail(0)
@@ -67,16 +98,6 @@ func _notification(what: int) -> void:
 				show_home()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			_on_back()
-
-
-## Every effect the game asks for. There are no recordings yet, so nothing sounds.
-static func effects() -> Array[StringName]:
-	return [&"turn", &"stuck", &"pin", &"undo", &"hint", &"vine", &"win"]
-
-
-func _play_sound(effect: StringName) -> void:
-	if ResourceLoader.exists("res://src/sound/%s.wav" % effect):
-		sound.play(effect)
 
 
 func _apply_sound() -> void:
@@ -198,7 +219,7 @@ func _new_play(
 	play.setup(state, title.call(), lesson)
 	play.changed.connect(_save_board.bind(state, id))
 	play.solved.connect(_on_solved.bind(play, on_win))
-	play.sounded.connect(_play_sound)
+	play.sounded.connect(sound.play)
 	play.restart_pressed.connect(_ask_restart.bind(play))
 	return play
 
@@ -262,7 +283,7 @@ func _on_solved(play: PlayPage, on_win: Callable) -> void:
 func _show_win(play: PlayPage, fill: Callable) -> void:
 	if _page != play:
 		return
-	_play_sound(&"win")
+	sound.play(&"win")
 	var win := _open_sheet()
 	win.add_title(tr("WIN_TITLE"))
 	fill.call(win)
