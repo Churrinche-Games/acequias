@@ -36,9 +36,9 @@
 - `Logic.explain(f: Field, settled: PackedInt32Array) -> Array[LogicStep]`; `Logic.measure(f) -> {solved, technique, seconds, rounds, opening}`; `Logic.grade(measure) -> StringName` (`&""` if it needs guessing).
 - `Generator.generate(n, rocks, rng) -> Field`.
 
-- [ ] Tests: wet spreads only through matching ends; `Logic` agrees with brute force on 4×4 and 5×5 boards; every step of `explain` matches the solution; generated boards are trees with no crosses, two thirds wrong; library counts, sizes, grades, day numbers, no repeats.
-- [ ] Measure the grade limits on random boards, then write them down as constants.
-- [ ] Build `boards.json` twice; both files must be identical. Commit.
+- [x] Tests: wet spreads only through matching ends; `Logic` agrees with brute force on 4×4 and 5×5 boards; every step of `explain` matches the solution; generated boards are trees with no crosses, two thirds wrong; library counts, sizes, grades, day numbers, no repeats.
+- [x] Measure the grade limits on random boards, then write them down as constants.
+- [x] Build `boards.json` twice; both files must be identical. Commit.
 
 ### Task 2: playing
 
@@ -46,16 +46,16 @@
 
 **Produces:** `PlayState.start(f)`, `.turn(cell) -> bool`, `.toggle_pin(cell)`, `.undo()`, `.can_undo()`, `.restart()`, `.is_solved()`, `.is_untouched()`, `.wet()`, `.watered_vines()`, `.hint() -> Hint`, `.apply(h)`, `.to_dict()`, `.from_dict(f, d)`, `hints_used`. `Hint`: `kind` (`&"turn"`, `&"free"`), `cell`, `because`, `text_key`. `GameStore` as in Teros, with `GRAPES` for the flower.
 
-- [ ] Tests first for each rule in the spec, plus review focus 2 and 3. Commit.
+- [x] Tests first for each rule in the spec, plus review focus 2 and 3. Commit.
 
 ### Task 3: the field on screen
 
 **Files:** `src/field/{field_view,drawings}.gd`. Signals `tapped(cell)`, `held(cell)`, `greened`; `HOLD_TIME := 0.4`; `advance(dt)` moves time in tests.
 
-- [ ] Tests: tap, hold, slide off, locked, greening order by distance from the toma, skip by tap. Commit.
+- [x] Tests: tap, hold, slide off, locked, greening order by distance from the toma, skip by tap. Commit.
 
 ### Task 4: pages and app
 
 **Files:** `src/screen/*` adapted from Teros, `src/i18n/strings.csv`, `project.godot`, `tools/shots/screenshots.gd`, `CLAUDE.md`.
 
-- [ ] Port Teros' screen tests with Acequias' texts; layout checked at 720×1280, 1080×2400, 4:3 and 16:9; review focus 5. Look at screenshots of every screen. Web build made. Commit.
+- [x] Port Teros' screen tests with Acequias' texts; layout checked at 720×1280, 1080×2400, 4:3 and 16:9; review focus 5. Look at screenshots of every screen. Web build made. Commit.

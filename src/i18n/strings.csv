@@ -1,0 +1,49 @@
+keys,es,en
+SETTINGS_TITLE,Ajustes,Settings
+HOW_TO_PLAY,Cómo se juega,How to play
+PLAY,Jugar,Play
+KEEP_PLAYING,Seguir,Continue
+PLAY_AGAIN,Jugar de nuevo,Play again
+CALENDAR,Calendario,Calendar
+STREAK_NONE,Resolvelo hoy y empezá una racha.,Solve it today to start a streak.
+STREAK_ONE,Racha: 1 día,Streak: 1 day
+STREAK_MANY,Racha: %d días,Streak: %d days
+UNDO,Deshacer,Undo
+HINT,Pista,Hint
+HINT_APPLY,Hacelo,Do it
+RESTART,Reiniciar,Restart
+RESTART_TITLE,¿Empezar de nuevo?,Start over?
+WEEKDAYS,lun|mar|mié|jue|vie|sáb|dom,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+MONTHS,enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre,January|February|March|April|May|June|July|August|September|October|November|December
+DATE,{weekday} {day} de {month},"{weekday}, {month} {day}"
+DATE_SHORT,{day} de {month},{month} {day}
+SOUND_MUTE,Silenciar,Mute
+SOUND_UNMUTE,Activar el sonido,Unmute
+TITLE,Acequias,Acequias
+TODAY_TITLE,El riego de hoy,Today's field
+NEXT_FINCA,Regar la finca %d,Water farm %d
+TRAIL_DONE,Regaste todas las fincas,You watered every farm
+FINCA_NUMBER,Finca %d,Farm %d
+VINES_COUNT,Vides con agua: %d de %d,Vines with water: %d of %d
+RESTART_TEXT,Las piezas vuelven a como estaban al principio.,The pieces go back to how they were at the start.
+WIN_TITLE,¡Reverdeció la viña!,The vineyard is green!
+WIN_TRAIL,Finca %d regada.,Farm %d watered.
+WIN_DAY,Regaste la finca del %s.,You watered the field for %s.
+WIN_GRAPES,Sin pistas: te ganaste un racimo.,No hints: you earned a bunch of grapes.
+WIN_NEXT,Siguiente finca,Next farm
+WIN_HOME,Volver al mapa,Back to the map
+WIN_ALL,Esa era la última finca. ¡Gracias por jugar! Mañana hay otro riego del día.,That was the last farm. Thanks for playing! There is a new daily field tomorrow.
+LESSON_1,El agua baja de la montaña. Tocá una pieza para girarla y llevá el agua a todas las vides.,"Water comes down from the mountains. Tap a piece to turn it, and take the water to every vine."
+LESSON_2,Ningún canal puede quedar seco. Empezá por los bordes: ahí las piezas tienen menos lugar.,No channel can stay dry. Start at the edges: pieces there have less room.
+LESSON_3,"¿Una pieza ya está bien? Dejala apretada para trabarla. Si no sabés cómo seguir, pedí una pista.","Is a piece already right? Press and hold to pin it. If you don't know how to go on, ask for a hint."
+HELP_1,Girá las piezas hasta que el agua llegue a todos los canales y a todas las vides.,Turn the pieces until the water reaches every channel and every vine.
+HELP_2,"Un toque gira la pieza. Dejala apretada para trabarla, y otra vez para soltarla.","A tap turns a piece. Press and hold to pin it, and again to free it."
+HELP_3,"No sobra ningún canal: el agua nunca se sale del campo, no choca con una piedra ni vuelve en círculo.","No channel is left over: water never leaves the field, runs into a rock or goes around in a circle."
+HELP_4,"Siempre se puede resolver pensando, sin adivinar. Sin pistas, te ganás un racimo.","Every field can be solved by thinking, never by guessing. Use no hints and you earn a bunch of grapes."
+HELP_KEYS,"Teclado: flechas para moverte, espacio para girar, P para trabar, U para deshacer, H para una pista.","Keyboard: arrows to move, space to turn, P to pin, U to undo, H for a hint."
+HINT_BORDER,"Contra el borde o una piedra, esta pieza va de una sola manera.","Against the edge or a rock, this piece goes only one way."
+HINT_NEIGHBOUR,"Con las piezas de al lado ya en su lugar, esta va de una sola manera.","With the pieces beside it in place, this one goes only one way."
+HINT_LOOP,"De cualquier otra manera, el agua daría vueltas en círculo.","Any other way, the water would go around in a circle."
+HINT_SEAL,"De cualquier otra manera, una parte del campo quedaría sin salida.","Any other way, part of the field would be cut off."
+HINT_TRY,"Probá las otras posiciones: a los pocos pasos, alguna pieza queda sin lugar.","Try the other positions: a few steps later, some piece has nowhere to go."
+HINT_WRONG_PIN,Esta pieza trabada no va así: soltala.,This pinned piece is wrong: free it.
