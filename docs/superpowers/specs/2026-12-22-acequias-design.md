@@ -118,7 +118,16 @@ Real recordings, through Payada, the studio's sound engine. The recipes are in `
 
 ## Text and facts
 
-The win facts are few, and each is checked against a source before release. They credit the Huarpe people, whose channels the colonial network was built on.
+The win facts are few, and each is checked against a source before release. They credit the Huarpe people, whose channels the colonial network was built on. Checked 2026-12-22:
+
+| Fact | Source |
+|---|---|
+| The Huarpe had acequias before 1561 | J. R. Ponte, [Historia del regadío: las acequias de Mendoza](https://www.ub.edu/geocrit/sn/sn-218-07.htm) |
+| Watered land is under 5% of the province, with about 95% of its people | [Provincial diagnosis](https://www.mendoza.gov.ar/ambiente/wp-content/uploads/sites/14/2014/09/diagnostico-situacional-cap-2-caracterizacion-general.pdf) (under 3%); [a 2013 report](https://www.losandes.com.ar/oasis-productivo-mendoza-crecio-48-territorio-735747/) says 4.8%, hence "less than 5%" |
+| What a tomero does | [Provincial government](https://www.mendoza.gov.ar/prensa/perez-distinguio-a-los-tomeros-en-su-dia/), [Bichos de Campo](https://bichosdecampo.com/dia-del-tomero-alejandro-gonzalez-es-tercera-generacion-de-tomeros-en-san-rafael-donde-brida-servicios-a-los-regantes-en-sus-fincas) |
+| The rivers live mostly on snowmelt | [Provincial government](https://www.mendoza.gov.ar/prensa/luego-de-grandes-caudales-en-los-rios-los-aportes-del-deshielo-estan-llegando-a-su-fin/) and the provincial press on the 2026-27 season |
+
+The app icon is a vine at the end of a full channel (Juan chose it, 2026-12-22): `tools/art/brand.mjs`.
 
 ## Testing
 

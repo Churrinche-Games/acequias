@@ -111,3 +111,17 @@ func test_every_text_the_code_asks_for_exists() -> void:
 				var key := found.get_string(1)
 				if not key.begins_with("KIT_"):
 					assert_string_contains(known, "\n%s," % key)
+
+
+func test_a_win_tells_a_fact_about_the_acequias() -> void:
+	var app := _app()
+	_solve(app)
+	assert_string_contains(_texts(app.sheet()), app.tr("FACT_1"))
+	app.open_trail(1)
+	_solve(app)
+	assert_string_contains(_texts(app.sheet()), app.tr("FACT_2"))
+
+
+func test_every_fact_has_its_text() -> void:
+	for i in range(1, App.FACTS + 1):
+		assert_ne(tr("FACT_%d" % i), "FACT_%d" % i)

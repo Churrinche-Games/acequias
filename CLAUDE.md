@@ -25,7 +25,9 @@ $GODOT --headless --path . -s tools/boards/measure.gd   # how hard random fields
 $GODOT --path . -s tools/shots/screenshots.gd -- <out>/es-419 es [WxH] --all   # every screen as PNG (opens a window)
 ~/src/payada-sound-engine/bin/payada.mjs listen   # hear, balance and approve the sounds (Node 26)
 ~/src/payada-sound-engine/bin/payada.mjs build    # rebuild the sounds into src/sound
-tools/export.sh web|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
+tools/store.sh   # store graphics and screenshots into build/store (opens a window)
+tools/clip.sh    # the gameplay clip, both languages (opens a window on top); after store.sh, which empties build/store
+tools/export.sh web|apk|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
 ```
 
 GUT exits 0 when a test script fails to parse, so use `tools/check.sh`, not bare GUT, to call something done.
@@ -48,9 +50,10 @@ sound/                 the sound recipes, volumes and credits, for Payada Sound 
 src/sound/             effects (WAV) and music (OGG), generated from sound/
 src/screen/            app.gd (the only one that writes the store: pages, sheets, Back) and its pages
 src/i18n/strings.csv   the game's text, es and en; KIT_* strings come from the kit
-src/brand/             the mute button's speakers
+src/brand/             the icon (all Android layers) and the mute button's speakers, by tools/art/brand.mjs
 tools/boards/          build_boards.gd, measure.gd
 tools/shots/           screenshots.gd: every screen, any size and language; motion.gd: frames of the condor
+docs/store/            listings, itch.io page, clip texts; docs/release-checklist.md: Juan's steps to publish
 tests/                 GUT tests mirroring src/
 addons/churrinche_kit/ the kit (vendored, see Repo)
 addons/gut/            GUT (vendored with the kit)

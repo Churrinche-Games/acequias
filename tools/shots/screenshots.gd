@@ -93,12 +93,12 @@ func _act(app: App, scene: StringName) -> void:
 			app.play_page()._condor.advance(0.75)
 		&"settings":
 			app.show_settings()
-		&"play", &"hint":
+		&"play":
 			app.open_trail(63)
-			for i in 22 if scene == &"play" else 8:
-				app.play_page().press_hint()
-				app.play_page().press_hint()
-			if scene == &"hint":
+			_water_up_to(app, 0.6)
+		&"hint":
+			app.open_trail(63)
+			for i in 17:
 				app.play_page().press_hint()
 		&"big":
 			app.open_trail(85)

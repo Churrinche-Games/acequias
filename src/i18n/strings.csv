@@ -48,3 +48,7 @@ HINT_LOOP,"De cualquier otra manera, el agua daría vueltas en círculo.","Any o
 HINT_SEAL,"De cualquier otra manera, una parte del campo quedaría sin salida.","Any other way, part of the field would be cut off."
 HINT_TRY,"Probá las otras posiciones: a los pocos pasos, alguna pieza queda sin lugar.","Try the other positions: a few steps later, some piece has nowhere to go."
 HINT_WRONG_PIN,Esta pieza trabada no va así: soltala.,This pinned piece is wrong: free it.
+FACT_1,"Cuando los españoles fundaron Mendoza, en 1561, los huarpes ya regaban con acequias.","When the Spanish founded Mendoza, in 1561, the Huarpe people were already watering their fields with acequias."
+FACT_2,"Las tierras regadas ocupan menos del 5 % de Mendoza, y ahí vive casi toda su gente.","Watered land covers less than 5% of Mendoza province, and almost all of its people live there."
+FACT_3,El tomero reparte el agua: abre y cierra las compuertas para que cada finca riegue en su turno.,"The tomero shares out the water, opening and closing the gates so each farm waters in turn."
+FACT_4,El agua de los ríos de Mendoza viene sobre todo de la nieve que se derrite en los Andes.,The water in Mendoza's rivers comes mostly from snow melting in the Andes.

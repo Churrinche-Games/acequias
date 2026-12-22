@@ -11,6 +11,7 @@ boot_splash/show_image=false
 run/main_scene="res://src/screen/app.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/quit_on_go_back=false
+config/icon="res://src/brand/icon.svg"
 
 [display]
 

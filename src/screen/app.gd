@@ -14,6 +14,7 @@ const MAX_COLUMN := 720.0
 const PAD := 20.0
 const MARGIN := 12.0
 const LESSONS := 3
+const FACTS := 4
 ## Every effect's recordings (made from sound/ by Payada): with several, each play picks one. Water
 ## and vines climb in order, so each of theirs is an effect of its own.
 const EFFECT_FILES := {
@@ -301,6 +302,7 @@ func _win_trail(grapes: bool, index: int) -> Callable:
 	return func(win: KitSheet) -> void:
 		win.add_text(tr("WIN_TRAIL") % (index + 1))
 		_add_grapes(win, grapes)
+		win.add_text(tr("FACT_%d" % (index % FACTS + 1)))
 		if index + 1 < _library.trail_count():
 			win.add_button(tr("WIN_NEXT"), open_trail.bind(index + 1))
 		else:
@@ -315,6 +317,7 @@ func _win_day(grapes: bool, day: int, on_time: bool) -> Callable:
 		_add_grapes(win, grapes)
 		if on_time:
 			win.add_text(Dates.streak(self, _store.streak(day)))
+		win.add_text(tr("FACT_%d" % (posmod(day, FACTS) + 1)))
 		win.add_button(tr("CALENDAR"), show_calendar.bind(day))
 		win.add_button(tr("WIN_HOME"), show_home)
 
