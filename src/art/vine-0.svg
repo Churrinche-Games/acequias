@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-<g transform="translate(6 8.8) scale(0.94)">
+<g transform="translate(16 16.8) scale(0.84)">
 <path d="M88,176C88,176 94.67,158 94,150C93.33,142 84.33,135.67 84,128C83.67,120.33 92,111.33 92,104C92,96.67 83.33,89 84,84C84.67,79 92.33,73.67 96,74C99.67,74.33 104.67,81 106,86C107.33,91 103,97.33 104,104C105,110.67 112,118.33 112,126C112,133.67 103.67,141.67 104,150C104.33,158.33 114,176 114,176C114,176 88,176 88,176Z" fill="none" stroke="#f1e6d6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M58,67L48,44" fill="none" stroke="#f1e6d6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M97,50L82,32" fill="none" stroke="#f1e6d6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>

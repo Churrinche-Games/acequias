@@ -35,12 +35,11 @@ const PIECES := {
 	3: [preload("res://src/art/bend.svg"), preload("res://src/art/bend-water.svg")],
 	7: [preload("res://src/art/tee.svg"), preload("res://src/art/tee-water.svg")],
 }
-## The water's width with and without its dark edge, and a pool's middle and radius: shares of a cell
-## (field.mjs draws them on 200).
+## The water's width with and without its dark edge, and a pool's radius as a
+## share of that width (field.mjs draws them on 200).
 const WATER_W := 0.3
 const STREAM_W := 0.265
-const POOL := Vector2(0, 0.02)
-const POOL_R := 0.66
+const POOL_R := 0.74
 
 
 static func ground(on: CanvasItem, box: Rect2, odd: bool) -> void:
@@ -89,8 +88,7 @@ static func water_front(
 			if along < 0.85 or ends:
 				on.draw_circle(line[-1], width / 2.0, layer[0], true, -1, true)
 		if pool > 0.0:
-			var turned := POOL.rotated(from * PI / 2.0)
-			on.draw_circle(centre + turned * s, width * pool, layer[0], true, -1, true)
+			on.draw_circle(centre, width * pool, layer[0], true, -1, true)
 
 
 ## The middle of the channel from one side to another, with the piece's centre at zero.

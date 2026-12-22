@@ -41,11 +41,15 @@ const ALONG = {
   tee: [straightAt, (s, o) => (s > 128 ? [s, 100 + o] : null)],
 };
 
+/** A pool's radius, as a share of its channel's width. It is in the very middle of the cell, so it stays
+ *  there however the piece is turned (drawings.gd draws it filling: keep both the same). */
+const POOL = 0.74;
+
 const lay = (dr, name) => ({
   /** Along the whole piece, `width` wide; an end widens into its pool. */
   run(width, color, extra = {}) {
     for (const d of PIECES[name].mid) dr.path(d, { fill: "none", stroke: color, "stroke-width": width, "stroke-linejoin": "round", ...extra });
-    if (name === "end" && !extra["stroke-dasharray"]) dr.circle(100, 104, width * 0.66, { fill: color });
+    if (name === "end" && !extra["stroke-dasharray"]) dr.circle(100, 100, width * POOL, { fill: color });
   },
   line: (d, color, w, extra = {}) => dr.path(d, { fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", ...extra }),
 });
@@ -58,7 +62,7 @@ export function channel(name) {
   run(82, INK.earth, { "stroke-dasharray": "2.4 15" }); // the stones of the banks
   if (name === "end") {
     // The pool's own stones, but for those that would fall on the straight banks.
-    for (let a = 1.02; a < 2 * PI - 0.9; a += 0.42) line(`M${100 + Math.cos(a - PI / 2) * 41},${104 + Math.sin(a - PI / 2) * 41}L${100 + Math.cos(a - PI / 2) * 53},${104 + Math.sin(a - PI / 2) * 53}`, INK.earth, 2.4);
+    for (let a = 1.02; a < 2 * PI - 0.9; a += 0.42) line(`M${100 + Math.cos(a - PI / 2) * 46},${100 + Math.sin(a - PI / 2) * 46}L${100 + Math.cos(a - PI / 2) * 60},${100 + Math.sin(a - PI / 2) * 60}`, INK.earth, 2.4);
   }
   run(60, INK.earth);
   run(53, TONE.dry);
@@ -126,10 +130,13 @@ export function toma() {
 const TRUNK = [[88, 176, "c"], [94, 150], [84, 128], [92, 104], [84, 84], [96, 74], [106, 86], [104, 104], [112, 126], [104, 150], [114, 176, "c"]];
 const CANES = [[[94, 82], [70, 66], [44, 68], [28, 50]], [[98, 78], [96, 50], [106, 26]], [[102, 84], [130, 68], [152, 72], [172, 50]]];
 
-const centred = (dr) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">\n<g transform="translate(6 8.8) scale(0.94)">\n${dr.items.join("\n")}\n</g>\n</svg>\n`;
+const VINE = 0.84;
+/** Small enough to stand in its pool. `middle`: the height that looks like the middle, between that of
+ *  its outline and that of its weight; the leaves pull it up. */
+const centred = (dr, middle) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">\n<g transform="translate(${100 - 100 * VINE} ${Math.round((100 - middle * VINE) * 10) / 10}) scale(${VINE})">\n${dr.items.join("\n")}\n</g>\n</svg>\n`;
 
 /** A vine on its cell. stage: 0 bare, 1 in leaf, 2 with grapes. A paper rim lifts it off the channel. It stands
- *  in the middle of the cell, bare or in leaf, and its trunk is in the same place in both. */
+ *  in the middle of the pool. */
 export function vineCell(stage) {
   const dr = new Drawing(SIMPLE), trunk = smoothPath(TRUNK), canes = CANES.map((c) => smoothPath(c, false));
   const stroke = (d, color, w) => dr.path(d, { fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" });
@@ -142,7 +149,7 @@ export function vineCell(stage) {
   for (const d of ["M94,168C100,150 90,130 98,110", "M106,160C104,140 104,130 99,96"]) stroke(d, PAPER, 2.2);
   if (stage === 0) {
     for (const d of twigs) stroke(d, INK.wood, 5.5);
-    return centred(dr);
+    return centred(dr, 99);
   }
   const put = (cx, cy, size, turn) => {
     const k = size / 480, c = Math.cos(turn), s = Math.sin(turn);
@@ -166,7 +173,7 @@ export function vineCell(stage) {
       dr.path(`M${x - 6.5},${y - 1}A7,7 0 0 1 ${x},${y - 6.5}`, { fill: "none", stroke: PAPER, "stroke-width": 2.6, "stroke-linecap": "round" });
     }
   }
-  return centred(dr);
+  return centred(dr, 92);
 }
 
 /** The range above the field: three ridges, snow on top, shade on the slopes away from the light. */
