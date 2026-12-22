@@ -24,10 +24,10 @@ const scaled = (body, x, y, s) => `<g transform="translate(${fmt(x)} ${fmt(y)}) 
 
 const ground = (side) => `<rect x="0" y="0" width="100%" height="100%" fill="#e2cda9"/>\n${put(soil(false), 0, 0, side / 200)}`;
 const K = 2.1, X = 256 - 100 * K, Y = 348 - 100 * K;
-// The water comes from the left; the straight piece carries it past the edge of the adaptive icon.
-const piece = (name, x) => put(channel(name), x, Y, K, -90) + put(water(name), x, Y, K, -90);
-// The straight piece goes a little under the end, so no seam shows.
-const ditch = piece("straight", X - 200 * K + 2) + piece("end", X);
+// The water comes from the left, from past the edge of the adaptive icon.
+// One long piece, so no seam shows: its straight part starts a cell earlier.
+const long = (svg) => svg.replace(/M([\d.]+),-6L/g, "M$1,-206L");
+const ditch = [channel, water].map((draw) => put(long(draw("end")), X, Y, K, -90)).join("");
 const vine = put(vineCell(2), 256 - 290, 352 - 290, 2.9);
 
 write("icon", 512, ground(512) + ditch + vine);
