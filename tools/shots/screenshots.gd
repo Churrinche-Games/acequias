@@ -9,7 +9,7 @@ extends SceneTree
 const BASE := Vector2(720, 1280)
 ## In the order they go in the stores.
 const SCENES: Array[StringName] = [&"play", &"green", &"trail", &"calendar"]
-const EXTRA: Array[StringName] = [&"lesson", &"hint", &"big", &"win", &"settings"]
+const EXTRA: Array[StringName] = [&"lesson", &"hint", &"big", &"almost", &"win", &"settings"]
 ## Phone 9:16 (also Play's tablet slots), a tall phone at Play's 2:1 limit, a 4:3 tablet in
 ## portrait (the game is portrait-locked), and a 16:9 desktop window.
 const SIZES: Array[Vector2i] = [
@@ -97,6 +97,13 @@ func _act(app: App, scene: StringName) -> void:
 				app.play_page().press_hint()
 		&"big":
 			app.open_trail(85)
+		&"almost":
+			# Every vine wet and six channels dry, on 2026-12-22.
+			var masks := [9, 6, 6, 10, 12, 4, 5, 6, 9, 2, 13, 5, 10, 3, 12, 4, 3, 13]
+			masks.append_array([9, 3, 7, 13, 2, 9, 6, 10, 9, 5, 2, 12, 3, 10, 8, 3, 10, 9])
+			GameStore.new(PATH).save_progress(App.day_id(-13), {"masks": masks, "pins": []})
+			app._store = GameStore.new(PATH)
+			app.open_day(-13)
 		&"calendar":
 			app.show_calendar()
 		&"win":

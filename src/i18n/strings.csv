@@ -24,7 +24,8 @@ TODAY_TITLE,El riego de hoy,Today's field
 NEXT_FINCA,Regar la finca %d,Water farm %d
 TRAIL_DONE,Regaste todas las fincas,You watered every farm
 FINCA_NUMBER,Finca %d,Farm %d
-VINES_COUNT,Vides con agua: %d de %d,Vines with water: %d of %d
+CHANNELS_COUNT,Canales con agua: %d de %d,Channels with water: %d of %d
+LEFT_DRY,"¡Casi! Las vides ya tienen agua, pero los canales marcados siguen secos. El agua tiene que pasar por todos.","Almost! The vines have water, but the marked channels are still dry. The water has to run through all of them."
 RESTART_TEXT,Las piezas vuelven a como estaban al principio.,The pieces go back to how they were at the start.
 WIN_TITLE,¡Reverdeció la viña!,The vineyard is green!
 WIN_TRAIL,Finca %d regada.,Farm %d watered.
@@ -33,7 +34,7 @@ WIN_GRAPES,Sin pistas: te ganaste un racimo.,No hints: you earned a bunch of gra
 WIN_NEXT,Siguiente finca,Next farm
 WIN_HOME,Volver al mapa,Back to the map
 WIN_ALL,Esa era la última finca. ¡Gracias por jugar! Mañana hay otro riego del día.,That was the last farm. Thanks for playing! There is a new daily field tomorrow.
-LESSON_1,El agua baja de la montaña. Tocá una pieza para girarla y llevá el agua a todas las vides.,"Water comes down from the mountains. Tap a piece to turn it, and take the water to every vine."
+LESSON_1,El agua baja de la montaña. Tocá una pieza para girarla y llevá el agua por todos los canales hasta las vides.,"Water comes down from the mountains. Tap a piece to turn it, and take the water through every channel to the vines."
 LESSON_2,Ningún canal puede quedar seco. Empezá por los bordes: ahí las piezas tienen menos lugar.,No channel can stay dry. Start at the edges: pieces there have less room.
 LESSON_3,"¿Una pieza ya está bien? Dejala apretada para trabarla. Si no sabés cómo seguir, pedí una pista.","Is a piece already right? Press and hold to pin it. If you don't know how to go on, ask for a hint."
 HELP_1,Girá las piezas hasta que el agua llegue a todos los canales y a todas las vides.,Turn the pieces until the water reaches every channel and every vine.

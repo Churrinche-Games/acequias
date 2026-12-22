@@ -50,7 +50,7 @@ A throwaway test (200 random boards per setting, its solver checked against brut
 - One piece in the top row is the **toma**: the water comes down from the mountains into it, whichever way it is turned. Every end piece is a **vine**, unless it is the toma.
 - **Tap** turns a piece 90° clockwise. **Long press** pins it, so it can't be turned by accident; long press again frees it.
 - Water fills everything connected to the toma, updated on every turn. Two pieces connect only if both open towards each other.
-- **Solved** when every piece has water. The pieces have exactly as many ends as a network without loops needs, so a fully wet board has no leaks and no loops.
+- **Solved** when every piece has water, not only the vines. The counter counts channels. If every vine has water but some channels don't, those channels are marked and a line says what is missing. The pieces have exactly as many ends as a network without loops needs, so a fully wet board has no leaks and no loops.
 - A board never starts solved, and at least two thirds of its pieces start turned wrong. Undo is unlimited and covers turns and pins; Restart asks first. No turn is counted or punished.
 
 ## Logic, grades and hints
@@ -91,7 +91,7 @@ Portrait 720×1280, same frame as Teros.
  │ [ Jugar ]     [ Calendario ]│        │         N×N field           │
  └─────────────────────────────┘        │                             │
    the trail: fincas along one          └─────────────────────────────┘
-   long acequia, green when solved       Vides con agua 7/12
+   long acequia, green when solved       Canales con agua 27/36
  [ Seguir: finca 34 ]                    [↶ Deshacer] [Pista] [⟲ Reiniciar]
 ```
 
@@ -136,3 +136,4 @@ How often rocks appear, the exact limits between grades, timings, file layout, t
 - **The toma** could have been anywhere, while the screen shows the mountains above. It is now in the top row.
 - **Starting position:** nothing stopped a board from starting nearly solved. Now two thirds must start wrong.
 - **Rocks** were untested. They keep boards unique, and don't add difficulty.
+- **Looked finished, wasn't** (found by Juan, playing): every vine had water, the counter said 6 of 6, and six channels were still dry. The counter now counts channels, and the dry ones are marked.

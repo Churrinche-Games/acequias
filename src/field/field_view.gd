@@ -23,6 +23,11 @@ var hint: Hint:
 	set(value):
 		hint = value
 		queue_redraw()
+## Pieces to point out.
+var marked := PackedInt32Array():
+	set(value):
+		marked = value
+		queue_redraw()
 ## The keyboard's cell, or -1.
 var cursor := -1:
 	set(value):
@@ -211,6 +216,9 @@ func _draw() -> void:
 			Drawings.pin(self, box.position, s)
 	var side := s * _field.n
 	draw_rect(Rect2(0, 0, side, side), Drawings.INK, false, maxf(3.0, s * 0.05))
+	if hint == null:
+		for cell in marked:
+			draw_rect(_cell_rect(cell).grow(-s * 0.05), Drawings.ACCENT, false, maxf(3.0, s * 0.05))
 	_draw_hint(s)
 	if cursor >= 0:
 		draw_rect(_cell_rect(cursor).grow(-s * 0.05), Drawings.INK, false, maxf(3.0, s * 0.06))

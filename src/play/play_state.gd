@@ -78,6 +78,18 @@ func watered_vines() -> int:
 	return count
 
 
+## The dry pieces, once every vine has water: what is missing in a field that looks finished.
+func left_dry() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if watered_vines() < field.vines().size():
+		return out
+	var water := wet()
+	for cell in water.size():
+		if not water[cell] and not field.is_rock(cell):
+			out.append(cell)
+	return out
+
+
 ## The next piece a person could settle; a wrong pin comes first. Null once solved.
 func hint() -> Hint:
 	if is_solved():

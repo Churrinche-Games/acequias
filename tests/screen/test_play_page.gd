@@ -82,3 +82,41 @@ func test_restart_and_settings_wait_for_the_vines() -> void:
 	assert_null(app.sheet())
 	app.play_page().field_view().finish_greening()
 	assert_string_contains(_texts(app.sheet()), "The vineyard is green!")
+
+
+## Juan's board, 2026-12-22: every vine has water and nothing leaks, but six channels are dry. It
+## looked finished and the game said nothing.
+func test_all_vines_wet_with_dry_channels_says_what_is_missing() -> void:
+	_solve_first(1)
+	var masks := [
+		[9, 6, 6, 10, 12, 4],
+		[5, 6, 9, 2, 13, 5],
+		[10, 3, 12, 4, 3, 13],
+		[9, 3, 7, 13, 2, 9],
+		[6, 10, 9, 5, 2, 12],
+		[3, 10, 8, 3, 10, 9],
+	]
+	var flat: Array = []
+	for row: Array in masks:
+		flat.append_array(row)
+	GameStore.new(path).save_progress(App.day_id(TODAY + 1), {"masks": flat, "pins": []})
+	_day = TODAY + 1
+	var app := _app()
+	app.open_day(_day)
+	var page := app.play_page()
+	assert_eq(Array(page.state().masks), flat, "the saved board is this day's")
+	assert_false(page.state().is_solved())
+	assert_string_contains(_texts(app), "Channels with water: 30 of 36")
+	assert_string_contains(_texts(app), "still dry")
+	assert_eq(Array(page.field_view().marked), [0, 1, 6, 12, 18, 19])
+	page.tap(0)
+	assert_string_contains(_texts(app), "still dry")
+	_solve(app)
+	assert_eq(page.field_view().marked.size(), 0)
+	assert_string_contains(_texts(app), "The vineyard is green!")
+
+
+func test_nothing_is_marked_while_vines_are_dry() -> void:
+	var app := _app()
+	assert_eq(app.play_page().field_view().marked.size(), 0)
+	assert_eq(_texts(app).find("still dry"), -1)

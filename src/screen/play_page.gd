@@ -201,7 +201,13 @@ func _moved() -> void:
 
 func _refresh() -> void:
 	_view.show_state(_state.masks, _state.pinned)
-	_count.text = tr("VINES_COUNT") % [_state.watered_vines(), _state.field.vines().size()]
+	_view.marked = _state.left_dry()
+	_count.text = tr("CHANNELS_COUNT") % [_state.wet().count(1), _state.field.pieces()]
 	_undo.disabled = not _state.can_undo()
 	_hint.text = tr("HINT_APPLY" if _view.hint else "HINT")
-	_text.text = tr(_view.hint.text_key) if _view.hint else (tr(_lesson) if _lesson else "")
+	var key := _lesson
+	if _view.hint:
+		key = _view.hint.text_key
+	elif not _view.marked.is_empty():
+		key = "LEFT_DRY"
+	_text.text = tr(key) if key else ""
