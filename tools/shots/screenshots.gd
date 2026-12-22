@@ -88,7 +88,7 @@ func _act(app: App, scene: StringName) -> void:
 			app.open_trail(63)
 			_solve(app)
 			app.play_page().field_view().set_process(false)
-			app.play_page().field_view().advance(0.9)
+			app.play_page().field_view().advance(1.7)
 			app.play_page()._condor.set_process(false)
 			app.play_page()._condor.advance(0.75)
 		&"settings":
@@ -110,7 +110,7 @@ func _act(app: App, scene: StringName) -> void:
 			app.open_trail(85)
 			_solve(app)
 			app.play_page().field_view().set_process(false)
-			app.play_page().field_view().advance(2.0)
+			app.play_page().field_view().advance(2.8)
 		&"almost":
 			# Every vine wet and six channels dry, on 2026-12-22.
 			var masks := [9, 6, 6, 10, 12, 4, 5, 6, 9, 2, 13, 5, 10, 3, 12, 4, 3, 13]
@@ -130,6 +130,7 @@ func _water_up_to(app: App, share: float) -> void:
 	var s := app.play_page().state()
 	for cell in s.field.flow(s.field.solution):
 		if s.wet().count(1) >= s.field.pieces() * share:
+			app.play_page().field_view().settle()
 			return
 		while s.masks[cell] != s.field.solution[cell]:
 			app.play_page().tap(cell)

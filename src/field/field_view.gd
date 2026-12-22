@@ -39,7 +39,7 @@ var locked := false
 var _field: Field
 var _masks: PackedByteArray
 var _pinned: PackedByteArray
-var _wet: PackedByteArray
+var _water := WaterFlow.new()
 ## Cells still swinging to their place: how far they have to go, in radians.
 var _swings := {}
 var _pressed_cell := -1
@@ -60,7 +60,7 @@ func setup(f: Field) -> void:
 	_field = f
 	_masks = f.start.duplicate()
 	_pinned.resize(f.n * f.n)
-	_wet = f.wet(_masks)
+	_water.settle(f, _masks)
 	queue_redraw()
 
 
@@ -74,9 +74,21 @@ func show_state(masks: PackedByteArray, pinned: PackedByteArray) -> void:
 			_swings[cell] = PI / 2.0
 	_masks = masks.duplicate()
 	_pinned = pinned.duplicate()
-	_wet = _field.wet(_masks)
+	_water.run(_field, _masks)
 	set_process(true)
 	queue_redraw()
+
+
+## Everything in place at once: a field that opens as it was left.
+func settle() -> void:
+	_swings.clear()
+	_water.settle(_field, _masks)
+	queue_redraw()
+
+
+## Whether a piece or the water is on its way.
+func is_moving() -> bool:
+	return not _swings.is_empty() or _water.is_moving()
 
 
 func cell_size() -> float:
@@ -149,6 +161,7 @@ func finish_greening() -> void:
 	if _greening:
 		_greening = false
 		_green_age = _green_length()
+		settle()
 		queue_redraw()
 		greened.emit()
 
@@ -173,9 +186,12 @@ func advance(dt: float) -> void:
 			var cell := _pressed_cell
 			_pressed_cell = -1
 			held.emit(cell)
-	if _greening:
+	# The grapes wait for the water.
+	var late := dt - _water.time_left()
+	_water.advance(dt)
+	if _greening and late > 0.0:
 		var before := ceili(_green_age / _green_step())
-		_green_age += dt
+		_green_age += late
 		for i in range(before, mini(ceili(_green_age / _green_step()), _order.size())):
 			vine_greened.emit(i)
 		if _green_age >= _green_length():
@@ -185,7 +201,7 @@ func advance(dt: float) -> void:
 
 func _process(delta: float) -> void:
 	advance(delta)
-	set_process(_greening or _pressed_cell >= 0 or not _swings.is_empty())
+	set_process(_greening or _pressed_cell >= 0 or is_moving())
 
 
 func _cell_rect(cell: int) -> Rect2:
@@ -199,12 +215,12 @@ func _draw() -> void:
 	var s := cell_size()
 	for cell in _field.n * _field.n:
 		Drawings.ground(self, _cell_rect(cell), (cell % _field.n + cell / _field.n) % 2 == 1)
-	# Water over dry earth, so that a wet end is never covered.
-	for water in 2:
-		for cell in _field.n * _field.n:
-			if _wet[cell] == water and not _field.is_rock(cell):
-				var centre := _cell_rect(cell).get_center()
-				Drawings.channel(self, centre, s, _masks[cell], swing(cell), water == 1)
+	for cell in _field.n * _field.n:
+		if not _field.is_rock(cell):
+			Drawings.channel(self, _cell_rect(cell).get_center(), s, _masks[cell], swing(cell))
+	for cell in _field.n * _field.n:
+		if not _field.is_rock(cell):
+			_draw_water(cell, _cell_rect(cell).get_center(), s)
 	for cell in _field.n * _field.n:
 		var box := _cell_rect(cell)
 		if _field.is_rock(cell):
@@ -225,13 +241,23 @@ func _draw() -> void:
 		draw_rect(_cell_rect(cursor).grow(-s * 0.05), Drawings.INK, false, maxf(3.0, s * 0.06))
 
 
+func _draw_water(cell: int, centre: Vector2, s: float) -> void:
+	var level := _water.level(cell)
+	if level == 1.0:
+		Drawings.water(self, centre, s, _masks[cell], swing(cell))
+	elif level > 0.0:
+		Drawings.water_front(self, centre, s, _masks[cell], _water.entry(cell), level)
+	elif _water.left_over(cell) > 0.0:
+		Drawings.water(self, centre, s, _masks[cell], swing(cell), _water.left_over(cell))
+
+
 func _draw_vine(cell: int, centre: Vector2, s: float) -> void:
 	var i := _order.find(cell)
 	var age := (
 		(_green_age - i * _green_step()) / GREEN_TIME if _green_age >= 0.0 and i >= 0 else 0.0
 	)
 	if age <= 0.0:
-		Drawings.vine(self, centre, s, _wet[cell])
+		Drawings.vine(self, centre, s, 1 if _water.level(cell) == 1.0 else 0)
 		return
 	# A little overshoot.
 	var t := minf(age, 1.0) - 1.0

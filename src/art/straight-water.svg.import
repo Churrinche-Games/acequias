@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diojodwx8v8nn"
-path="res://.godot/imported/straight-dry.svg-a46fb89d180c0970b9dc73f91aedd1ce.ctex"
+uid="uid://ch2rbg7bnycok"
+path="res://.godot/imported/straight-water.svg-d4f96548d2ded353416f487025bba2f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/art/straight-dry.svg"
-dest_files=["res://.godot/imported/straight-dry.svg-a46fb89d180c0970b9dc73f91aedd1ce.ctex"]
+source_file="res://src/art/straight-water.svg"
+dest_files=["res://.godot/imported/straight-water.svg-d4f96548d2ded353416f487025bba2f4.ctex"]
 
 [params]
 

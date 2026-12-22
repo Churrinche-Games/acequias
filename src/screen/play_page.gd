@@ -95,6 +95,7 @@ func setup(state: PlayState, title: String, lesson: String) -> void:
 		tools.add_child(b)
 	_view.locked = state.is_solved()
 	_refresh()
+	_view.settle()
 
 
 ## The board is square and as large as fits.

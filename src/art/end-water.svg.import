@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cky4xe1v6buxk"
-path="res://.godot/imported/tee-wet.svg-9f9aac41055fea43a748c1096cac01a8.ctex"
+uid="uid://bmp3xmslsdlhe"
+path="res://.godot/imported/end-water.svg-538d7d23f1bae862887ccd41005738c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/art/tee-wet.svg"
-dest_files=["res://.godot/imported/tee-wet.svg-9f9aac41055fea43a748c1096cac01a8.ctex"]
+source_file="res://src/art/end-water.svg"
+dest_files=["res://.godot/imported/end-water.svg-538d7d23f1bae862887ccd41005738c6.ctex"]
 
 [params]
 

@@ -105,7 +105,8 @@ Portrait 720×1280, same frame as Teros.
 Made with the kit's art engine (the `game-art` skill): subjects traced from CC0 or public domain photos, then engraved.
 
 - The companion is the **Andean condor** (Juan, 2026-12-22, instead of the pichiciego, which he had never seen): perched on the home screen; while you play it glides across the mountains now and then, and when the field is solved it sweeps over it, close, with its shadow (Juan: a still bird in the background is irrelevant). Traced from CC0 photos; the sources are in `tools/art/condor.mjs`.
-- Dry channels are cracked bare earth; wet ones have flowing lines and a dark edge, so the difference survives greyscale. Vines have two states with different silhouettes: bare, and leafy with grapes.
+- Every channel is the same stone-banked ditch, dry or wet (Juan, 2026-12-22). Dry, its bed is dark, cracked mud; wet, light water with flowing lines fills it, so the difference survives greyscale. The water runs in piece by piece from where it was, in 0.8 s at most, drains when it is cut off, and never delays a tap.
+- Vines stand in the middle of their cell (Juan, 2026-12-22). They have two states with different silhouettes: bare, and leafy with grapes; they come into leaf when the water gets there.
 - The stream comes out of the snow of the nearest peak and widens down its slope to the toma, no wider than the inlet.
 - **Art sheet for Juan** (approved 2026-12-22): a 5×5 half solved, a 9×9 solved, both at phone size and in greyscale, plus the condor.
 

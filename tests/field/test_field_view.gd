@@ -106,3 +106,22 @@ func test_nearer_vines_green_first() -> void:
 	var flow := f.flow(f.solution)
 	for i in range(1, order.size()):
 		assert_gt(flow.find(order[i]), flow.find(order[i - 1]))
+
+
+func test_the_grapes_wait_for_the_water() -> void:
+	_view.show_state(PackedByteArray([4, 12, 2, 9]), PackedByteArray([0, 0, 0, 0]))
+	_view.settle()
+	_view.show_state(PackedByteArray([2, 12, 2, 9]), PackedByteArray([0, 0, 0, 0]))
+	_view.green()
+	_view.advance(0.05)
+	assert_eq(_log, [], "the water is still on its way")
+	_view.advance(1.0)
+	assert_eq(_log[0], ["vine", 0])
+
+
+func test_skipping_the_greening_fills_the_channels_too() -> void:
+	_view.locked = true
+	_view.show_state(PackedByteArray([2, 12, 2, 9]), PackedByteArray([0, 0, 0, 0]))
+	_view.green()
+	_view.finish_greening()
+	assert_false(_view.is_moving())

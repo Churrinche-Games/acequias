@@ -23,7 +23,10 @@ if (!only) {
   write("leaf", drawn(leaf, "#4f6b2f", FULL));
   write("bunch", drawn(bunch, "#5b3566", FULL));
 }
-for (const name of field.PIECE_NAMES) for (const wet of [false, true]) write(`${name}-${wet ? "wet" : "dry"}`, field.channel(name, wet));
+for (const name of field.PIECE_NAMES) {
+  write(name, field.channel(name));
+  write(`${name}-water`, field.water(name));
+}
 write("soil", field.soil(false));
 write("soil-odd", field.soil(true));
 write("rock", field.rock());

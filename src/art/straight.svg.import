@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7oqirxx3pbky"
-path="res://.godot/imported/bend-dry.svg-31c73a13346bb793458833fbb4164f84.ctex"
+uid="uid://df1c5qhgm8g6"
+path="res://.godot/imported/straight.svg-20599f4bd2789851a5364bee3c8a569c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/art/bend-dry.svg"
-dest_files=["res://.godot/imported/bend-dry.svg-31c73a13346bb793458833fbb4164f84.ctex"]
+source_file="res://src/art/straight.svg"
+dest_files=["res://.godot/imported/straight.svg-20599f4bd2789851a5364bee3c8a569c.ctex"]
 
 [params]
 

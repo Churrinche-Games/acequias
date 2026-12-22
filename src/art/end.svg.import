@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6023cmqo70fp"
-path="res://.godot/imported/tee-dry.svg-58a548d6761aa73ff1c4e217b27ad00c.ctex"
+uid="uid://snsocbopg7ea"
+path="res://.godot/imported/end.svg-eb255175f13a943f180569b8aa4b1602.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/art/tee-dry.svg"
-dest_files=["res://.godot/imported/tee-dry.svg-58a548d6761aa73ff1c4e217b27ad00c.ctex"]
+source_file="res://src/art/end.svg"
+dest_files=["res://.godot/imported/end.svg-eb255175f13a943f180569b8aa4b1602.ctex"]
 
 [params]
 

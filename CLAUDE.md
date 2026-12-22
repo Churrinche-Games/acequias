@@ -42,7 +42,7 @@ src/boards/            boards.json (generated, committed; published boards never
 src/play/              play_state.gd (turns, pins, undo, hints), hint.gd, game_store.gd (saves)
 src/field/             field_view.gd (draws a field, taps and long presses), drawings.gd (EVERY drawing of the
                        game goes through here)
-                       condor_view.gd (it glides over the mountains and sweeps the solved field)
+                       water_flow.gd (how water runs in and drains, only for show), condor_view.gd (it glides over the mountains and sweeps the solved field)
 src/art/               the drawings as SVG (generated: node tools/art/build.mjs, "field" skips the slow ones)
 tools/art/             condor.mjs, vine.mjs (traced from CC0 photos), field.mjs (channels, soil, mountains, by eye),
                        build.mjs, subjects_sheet.mjs (review sheet), render.sh (SVG to PNG)

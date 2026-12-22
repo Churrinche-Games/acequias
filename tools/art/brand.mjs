@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAPER, fmt } from "../../addons/churrinche_kit/art/engraving.mjs";
-import { INK, channel, soil, vineCell } from "./field.mjs";
+import { INK, channel, soil, vineCell, water } from "./field.mjs";
 
 const LINE = "#4a3b2e"; // the screen's line colour (src/screen/app.gd)
 const out = process.argv[2] ?? fileURLToPath(new URL("../../src/brand", import.meta.url));
@@ -25,17 +25,14 @@ const scaled = (body, x, y, s) => `<g transform="translate(${fmt(x)} ${fmt(y)}) 
 const ground = (side) => `<rect x="0" y="0" width="100%" height="100%" fill="#e2cda9"/>\n${put(soil(false), 0, 0, side / 200)}`;
 const K = 2.9, X = -54, Y = 30;
 // The water comes from the left; the straight piece carries it past the edge of the adaptive icon.
-// Without the pool's first and last stones, which fall on the straight banks.
-const end = channel("end", true);
-const stones = end.match(/<path d="M[\d.,]+L[\d.,]+"[^>]*stroke-width="2.4"[^>]*\/>/g);
-const pool = end.replace(stones[0], "").replace(stones.at(-1), "");
-const water = put(channel("straight", true), X - 200 * K, Y, K, -90) + put(pool, X, Y, K, -90);
-const vine = put(vineCell(2), 32, 26, 2.24);
+const piece = (name, x) => put(channel(name), x, Y, K, -90) + put(water(name), x, Y, K, -90);
+const ditch = piece("straight", X - 200 * K) + piece("end", X);
+const vine = put(vineCell(2), 18, 14, 2.38);
 
-write("icon", 512, ground(512) + water + vine);
+write("icon", 512, ground(512) + ditch + vine);
 // 432 = 108 dp. Launchers show the middle 72 dp (288 px) at most, and never less than 66 dp.
 const S = 0.52, AT = (432 - 512 * S) / 2;
-write("icon-background", 432, ground(432) + scaled(water, AT, AT, S));
+write("icon-background", 432, ground(432) + scaled(ditch, AT, AT, S));
 write("icon-foreground", 432, scaled(vine, AT, AT, S));
 // Ink shows and paper is cut out, so the veins and the grapes' edges stay visible in one colour.
 const inks = [INK.leaf, INK.grape, INK.wood, "#c9d6a5"];

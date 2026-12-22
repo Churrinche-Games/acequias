@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd00kap1dxwcg"
-path="res://.godot/imported/straight-wet.svg-3b43f4b4e7ea65bf14773bfb53373129.ctex"
+uid="uid://boqp2lqqcq015"
+path="res://.godot/imported/bend-water.svg-43f4486ef37adbb4a6015097db0fbb12.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/art/straight-wet.svg"
-dest_files=["res://.godot/imported/straight-wet.svg-3b43f4b4e7ea65bf14773bfb53373129.ctex"]
+source_file="res://src/art/bend-water.svg"
+dest_files=["res://.godot/imported/bend-water.svg-43f4486ef37adbb4a6015097db0fbb12.ctex"]
 
 [params]
 
