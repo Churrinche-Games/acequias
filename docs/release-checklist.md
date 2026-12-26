@@ -5,7 +5,7 @@ The build plan ends at a release candidate: the game complete, all checks passin
 (`docs/privacy-policy.md`) and both builds. These steps need Juan's accounts or approval. In order:
 
 **Status (2026-12-26):** steps 1 to 4 are done. 0.1.0 is in Google Play's Publishing overview with everything
-filled in, straight to production; it hasn't been sent for review (Juan's yes).
+filled in, straight to production; in review since 2026-12-26, live by itself if approved.
 
 1. **Repo:** create `github.com/Churrinche-Games/acequias` and push `main` (commits already use the
    noreply address). Check that the About screen's source link and the Feedback screen's issues link
