@@ -14,12 +14,7 @@ const PIECE_EVERY := 0.75
 const GREENING := 2.4
 const LENGTH := 18.0
 const CAPTIONS: Array[Dictionary] = [
-	{
-		"from": 0.0,
-		"to": 4.2,
-		"es": "El agua baja de los Andes",
-		"en": "Water comes down from the Andes"
-	},
+	{"from": 0.0, "to": 4.2, "es": "El agua baja de los Andes", "en": "Water flows from the Andes"},
 	{
 		"from": 4.4,
 		"to": 8.6,

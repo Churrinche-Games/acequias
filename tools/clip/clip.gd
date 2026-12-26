@@ -51,7 +51,9 @@ func _process(delta: float) -> void:
 	card.visible = not caption.is_empty()
 	if card.visible:
 		_caption.text = caption[_lang]
-		card.position.y = TOP_Y
+		# A card never gets narrower by itself.
+		card.reset_size()
+		card.position = Vector2((_app.size.x - card.size.x) / 2.0, TOP_Y)
 	if _time >= Plan.LENGTH:
 		# What was recorded must be what the plan's tests checked: a solved board and its win sheet.
 		var done := _app.play_page() and _app.play_page().state().is_solved() and _app.sheet()
@@ -89,9 +91,6 @@ func _build_caption() -> void:
 	style.content_margin_top = 12
 	style.content_margin_bottom = 12
 	card.add_theme_stylebox_override("panel", style)
-	card.anchor_left = 0.5
-	card.anchor_right = 0.5
-	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	layer.add_child(card)
 	_caption = Label.new()
 	_caption.add_theme_font_size_override("font_size", 44)
