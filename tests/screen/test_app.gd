@@ -125,3 +125,19 @@ func test_a_win_tells_a_fact_about_the_acequias() -> void:
 func test_every_fact_has_its_text() -> void:
 	for i in range(1, App.FACTS + 1):
 		assert_ne(tr("FACT_%d" % i), "FACT_%d" % i)
+
+
+func test_more_games_opens_the_sites_page() -> void:
+	var app := _app()
+	app.show_settings()
+	var opened: Array[String] = []
+	KitLinks.opener = func(url: String) -> void: opened.append(url)
+	_button(app.sheet(), "More games").pressed.emit()
+	KitLinks.opener = OS.shell_open
+	assert_eq(
+		opened,
+		(
+			["https://churrinche-games.github.io/mas-juegos/?game=acequias&store=play&lang=en"]
+			as Array[String]
+		)
+	)
